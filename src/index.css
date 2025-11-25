@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+html {
+  visibility: hidden;
+}
+
+html.ready {
+  visibility: visible;
+}
+
+/* Ensure full height for app root */
+@layer base {
+  html, body, #root {
+    @apply h-full;
+  }
+}
+
+/* Root clean styling */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  
+body, html {
+  background: linear-gradient(to bottom, #192a51) !important;
+}
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Remove default link styling */
+a {
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: inherit;
+}
+
+/* CLEAN BODY — fixed */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif !important;
+  background: transparent !important;
+}
+
+/* Buttons (not required but cleaned) */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s;
+  background-color: #1a1a1a;
+}
+button:hover {
+  border-color: #646cff;
+}
+
+/* Animations */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowRiseUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  60% {
+    opacity: 0.7;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slowRiseUp {
+  animation: slowRiseUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hover-wiggle:hover {
+  display: inline-block;
+  animation: wiggle 0.3s ease-in-out;
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg) translateY(0px); }
+  25% { transform: rotate(3deg) translateY(-2px); }
+  50% { transform: rotate(-3deg) translateY(2px); }
+  75% { transform: rotate(2deg) translateY(-1px); }
+  100% { transform: rotate(0deg) translateY(0px); }
+}
+
